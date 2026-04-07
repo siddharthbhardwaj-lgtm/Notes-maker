@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD Studio — Masters India</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mi-blue-900: #0a1628;
+  --mi-blue-800: #0f2140;
+  --mi-blue-700: #14336b;
+  --mi-blue-600: #1a4a9e;
+  --mi-blue-500: #2563eb;
+  --mi-blue-400: #5b8def;
+  --mi-blue-300: #93b4f6;
+  --mi-blue-200: #bdd3fb;
+  --mi-blue-100: #e0ecff;
+  --mi-blue-50: #f0f5ff;
+  --mi-white: #ffffff;
+  --mi-gray-50: #f8f9fb;
+  --mi-gray-100: #f1f3f7;
+  --mi-gray-200: #e2e6ee;
+  --mi-gray-300: #c9cfdc;
+  --mi-gray-400: #99a3b8;
+  --mi-gray-500: #6b7590;
+  --mi-gray-600: #4a5268;
+  --mi-gray-700: #353b4d;
+  --mi-gray-800: #232838;
+  --mi-gray-900: #141720;
+  --mi-green-500: #16a34a;
+  --mi-green-100: #dcfce7;
+  --mi-red-500: #dc2626;
+  --mi-red-100: #fee2e2;
+  --mi-amber-500: #d97706;
+  --mi-amber-100: #fef3c7;
+  --mi-purple-500: #7c3aed;
+  --mi-purple-100: #ede9fe;
+  --sidebar-collapsed: 54px;
+  --sidebar-expanded: 280px;
+  --topbar-h: 52px;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(10,22,40,.06);
+  --shadow-md: 0 4px 12px rgba(10,22,40,.08);
+  --shadow-lg: 0 8px 30px rgba(10,22,40,.12);
+  --shadow-xl: 0 16px 48px rgba(10,22,40,.16);
+  --transition: 180ms cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size: 15px; }
+body {
+  font-family: var(--font-body);
+  background: var(--mi-gray-50);
+  color: var(--mi-gray-800);
+  height: 100vh; overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+input, textarea, select, button { font-family: inherit; font-size: inherit; }
+
+.app-shell { display: flex; height: 100vh; }
+
+.sidebar {
+  width: var(--sidebar-collapsed);
+  min-width: var(--sidebar-collapsed);
+  background: var(--mi-blue-900);
+  color: var(--mi-white);
+  display: flex; flex-direction: column;
+  z-index: 50;
+  transition: width 220ms cubic-bezier(.4,0,.2,1), min-width 220ms cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+  position: relative;
+}
+.sidebar:hover, .sidebar.pinned {
+  width: var(--sidebar-expanded);
+  min-width: var(--sidebar-expanded);
+}
+.sidebar .hide-collapsed {
+  opacity: 0; transition: opacity 150ms ease; pointer-events: none;
+  white-space: nowrap;
+}
+.sidebar:hover .hide-collapsed, .sidebar.pinned .hide-collapsed {
+  opacity: 1; pointer-events: auto;
+}
+
+.sidebar-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 12px; min-height: 52px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.sidebar-brand-logo {
+  width: 30px; height: 30px; min-width: 30px;
+  background: linear-gradient(135deg, var(--mi-blue-400), var(--mi-blue-300));
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; color: var(--mi-blue-900);
+}
+.sidebar-brand-text { font-weight: 600; font-size: 14px; letter-spacing: -.3px; }
+.sidebar-brand-badge {
+  font-size: 9px; font-weight: 600; text-transform: uppercase;
+  background: rgba(255,255,255,.1); padding: 2px 5px; border-radius: 3px;
+  letter-spacing: .5px; color: var(--mi-blue-300);
+}
+.sidebar-pin {
+  margin-left: auto; background: none; border: none; color: var(--mi-gray-400);
+  cursor: pointer; font-size: 16px; padding: 4px; border-radius: 4px;
+  transition: all var(--transition);
+}
+.sidebar-pin:hover { color: white; background: rgba(255,255,255,.1); }
+.sidebar-pin.active { color: var(--mi-blue-300); }
+
+.sidebar-section { padding: 10px 8px 2px; }
+.sidebar-section-title {
+  font-size: 9px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--mi-gray-400); padding: 0 8px 6px;
+}
+
+.sidebar-nav { flex:1; overflow-y: auto; overflow-x:hidden; padding: 0 8px; }
+.sidebar-nav::-webkit-scrollbar { width: 3px; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius:3px; }
+
+.doc-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 8px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: background var(--transition);
+  font-size: 13px; color: rgba(255,255,255,.7);
+  position: relative; min-height: 34px;
+}
+.doc-item:hover { background: rgba(255,255,255,.07); color: var(--mi-white); }
+.doc-item.active { background: rgba(37,99,235,.25); color: var(--mi-white); }
+.doc-item-icon { font-size: 15px; opacity: .7; flex-shrink:0; width:20px; text-align:center; }
+.doc-item-name { flex:1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-item-badge {
+  font-size: 9px; padding: 1px 4px; border-radius: 3px;
+  background: rgba(255,255,255,.1); color: var(--mi-blue-300); font-weight:500;
+}
+.doc-item-delete {
+  opacity: 0; background: none; border: none; color: var(--mi-red-500);
+  cursor: pointer; font-size: 13px; padding: 2px;
+  transition: opacity var(--transition);
+}
+.doc-item:hover .doc-item-delete { opacity: .7; }
+.doc-item-delete:hover { opacity: 1 !important; }
+
+.sidebar-btn {
+  display: flex; align-items: center; gap: 8px;
+  width: calc(100% - 16px); margin: 4px 8px 10px;
+  padding: 7px 8px; border-radius: var(--radius-sm);
+  border: 1px dashed rgba(255,255,255,.18);
+  background: transparent; color: var(--mi-blue-300);
+  cursor: pointer; font-size: 12.5px; font-weight: 500;
+  transition: all var(--transition); min-height: 34px;
+}
+.sidebar-btn:hover { background: rgba(255,255,255,.06); border-color: var(--mi-blue-400); }
+.sidebar-btn-icon { min-width:20px; text-align: center; font-size:15px; }
+
+.search-input {
+  width: calc(100% - 16px); margin: 6px 8px;
+  padding: 6px 8px 6px 28px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,.05);
+  color: white; font-size: 12.5px; outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2399a3b8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='5' cy='5' r='4'/%3E%3Cline x1='12' y1='12' x2='8.5' y2='8.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 8px center;
+}
+.search-input::placeholder { color: var(--mi-gray-500); }
+.search-input:focus { border-color: var(--mi-blue-500); background: rgba(255,255,255,.08); }
+
+.sidebar-footer {
+  padding: 10px 10px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; position: relative;
+}
+.sidebar-footer:hover { background: rgba(255,255,255,.04); }
+.sidebar-avatar {
+  width: 30px; height: 30px; min-width: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--mi-blue-500), var(--mi-purple-500));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; color: white;
+}
+.sidebar-user-name { font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.9); }
+.sidebar-user-role { font-size: 10.5px; color: var(--mi-gray-400); }
+
+.user-edit-popup {
+  position: absolute; bottom: 56px; left: 8px;
+  background: var(--mi-blue-800); border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius-md); padding: 14px;
+  box-shadow: var(--shadow-xl); z-index: 60;
+  width: 240px; display: none;
+}
+.user-edit-popup.visible { display: block; }
+.user-edit-popup label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--mi-gray-400); display: block; margin-bottom: 4px;
+}
+.user-edit-popup label + label { margin-top: 10px; }
+.user-edit-popup input {
+  width: 100%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 4px; padding: 6px 8px; color: white; font-size: 13px; outline: none;
+}
+.user-edit-popup input:focus { border-color: var(--mi-blue-400); }
+.user-edit-popup .save-user-btn {
+  margin-top: 12px; width: 100%; padding: 6px;
+  background: var(--mi-blue-500); color: white; border: none;
+  border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;
+}
+
+.main-area { flex:1; display: flex; flex-direction: column; overflow: hidden; }
+
+.topbar {
+  height: var(--topbar-h); background: var(--mi-white);
+  border-bottom: 1px solid var(--mi-gray-200);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; z-index: 30;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.topbar-breadcrumb { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--mi-gray-500); }
+.topbar-breadcrumb span { color: var(--mi-gray-800); font-weight: 500; }
+
+.topbar-right { display: flex; align-items: center; gap: 6px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: var(--radius-sm);
+  font-size: 12.5px; font-weight: 500; cursor: pointer;
+  border: none; transition: all var(--transition); white-space: nowrap;
+}
+.btn-ghost { background: transparent; color: var(--mi-gray-600); border: 1px solid var(--mi-gray-200); }
+.btn-ghost:hover { background: var(--mi-gray-100); border-color: var(--mi-gray-300); }
+.btn-primary { background: var(--mi-blue-500); color: white; }
+.btn-primary:hover { background: var(--mi-blue-600); }
+.btn-ai { background: linear-gradient(135deg, #7c3aed, #2563eb); color: white; }
+.btn-ai:hover { opacity:.9; }
+.btn-sm { padding: 4px 8px; font-size: 11.5px; }
+.btn-icon {
+  width: 32px; height: 32px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm); background: transparent;
+  border: 1px solid var(--mi-gray-200); color: var(--mi-gray-500);
+  cursor: pointer; transition: all var(--transition); font-size: 15px;
+}
+.btn-icon:hover { background: var(--mi-gray-100); color: var(--mi-gray-700); }
+
+.content-area { flex: 1; overflow-y: auto; display: flex; justify-content: center; }
+.content-area::-webkit-scrollbar { width: 5px; }
+.content-area::-webkit-scrollbar-thumb { background: var(--mi-gray-300); border-radius:3px; }
+
+.editor-container { width: 100%; max-width: 800px; padding: 32px 44px 100px; }
+
+.editor-meta { margin-bottom: 20px; }
+.editor-title {
+  font-size: 30px; font-weight: 700; letter-spacing: -.5px;
+  color: var(--mi-gray-900); border: none; outline: none;
+  width: 100%; background: transparent; line-height: 1.25;
+}
+.editor-title::placeholder { color: var(--mi-gray-300); }
+
+.editor-meta-row {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  margin-top: 12px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--mi-gray-200);
+}
+.meta-field {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12px; color: var(--mi-gray-500);
+}
+.meta-field select, .meta-field input[type="text"] {
+  border: none; background: var(--mi-gray-100);
+  padding: 3px 7px; border-radius: 4px;
+  font-size: 12px; color: var(--mi-gray-700); outline:none;
+}
+
+.block-list { min-height: 200px; }
+
+.block {
+  position: relative; padding: 2px 0; margin: 1px 0;
+  border-radius: var(--radius-sm); transition: background var(--transition);
+}
+.block:hover { background: var(--mi-blue-50); }
+
+.block-handle {
+  position: absolute; left: -28px; top: 50%; transform: translateY(-50%);
+  opacity: 0; cursor: grab; font-size: 13px; color: var(--mi-gray-400);
+  transition: opacity var(--transition); background: none; border: none; padding: 3px;
+}
+.block:hover .block-handle { opacity: .5; }
+
+.block-content {
+  min-height: 22px; padding: 3px 6px; outline: none;
+  font-size: 15px; line-height: 1.7; color: var(--mi-gray-800);
+}
+.block-content:empty::before {
+  content: attr(data-placeholder); color: var(--mi-gray-400); pointer-events: none;
+}
+.block-content[data-type="heading1"] { font-size: 23px; font-weight: 700; line-height: 1.3; color: var(--mi-gray-900); }
+.block-content[data-type="heading2"] { font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--mi-gray-900); }
+.block-content[data-type="heading3"] { font-size: 15.5px; font-weight: 600; line-height: 1.4; color: var(--mi-gray-800); }
+.block-content[data-type="quote"] { border-left: 3px solid var(--mi-blue-500); padding-left: 14px; color: var(--mi-gray-600); font-style: italic; }
+.block-content[data-type="code"] {
+  font-family: var(--font-mono); font-size: 12.5px;
+  background: var(--mi-gray-900); color: #e2e8f0;
+  padding: 14px; border-radius: var(--radius-md); white-space: pre-wrap; line-height: 1.6;
+}
+.block-content[data-type="callout"] {
+  background: var(--mi-blue-50); border: 1px solid var(--mi-blue-200);
+  border-radius: var(--radius-md); padding: 10px 14px;
+}
+.block-content[data-type="divider"] {
+  height: 1px; background: var(--mi-gray-200); margin: 14px 0; min-height: 1px; padding: 0; pointer-events: none;
+}
+.block-content[data-type="checklist"] { padding-left: 26px; position: relative; }
+.block-content[data-type="checklist"]::before {
+  content: "☐"; position: absolute; left: 4px; top: 3px; font-size: 15px; cursor: pointer; color: var(--mi-gray-400);
+}
+.block-content[data-type="bullet"] { padding-left: 22px; position: relative; }
+.block-content[data-type="bullet"]::before {
+  content: ""; position: absolute; left: 7px; top: 12px; width: 5px; height: 5px; border-radius: 50%; background: var(--mi-gray-500);
+}
+
+.block-content[data-type="image"] {
+  padding: 0; min-height: 0;
+}
+.block-content[data-type="image"] img,
+.block-content[data-type="image"] video {
+  max-width: 100%; border-radius: var(--radius-md);
+  display: block; margin: 4px 0;
+}
+.block-content[data-type="file-embed"] {
+  background: var(--mi-gray-100); border: 1px solid var(--mi-gray-200);
+  border-radius: var(--radius-md); padding: 12px 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.file-embed-icon { font-size: 22px; }
+.file-embed-info { flex:1; }
+.file-embed-name { font-size: 13px; font-weight: 500; color: var(--mi-gray-800); }
+.file-embed-size { font-size: 11px; color: var(--mi-gray-400); }
+.file-embed-dl {
+  padding: 4px 10px; background: var(--mi-blue-50); color: var(--mi-blue-600);
+  border: 1px solid var(--mi-blue-200); border-radius: 4px;
+  font-size: 11px; font-weight: 500; cursor: pointer; text-decoration: none;
+}
+
+.block-toolbar {
+  display: none; position: absolute; top: -34px; left: 6px;
+  background: var(--mi-white); border: 1px solid var(--mi-gray-200);
+  border-radius: var(--radius-md); padding: 3px;
+  box-shadow: var(--shadow-md); z-index: 20; flex-wrap: nowrap; gap: 1px;
+}
+.block:focus-within .block-toolbar { display: flex; }
+
+.toolbar-btn {
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  border: none; background: transparent; border-radius: 4px; cursor: pointer;
+  font-size: 12px; color: var(--mi-gray-600); transition: all var(--transition);
+}
+.toolbar-btn:hover { background: var(--mi-gray-100); color: var(--mi-gray-800); }
+.toolbar-sep { width: 1px; background: var(--mi-gray-200); margin: 2px 3px; }
+
+.add-block-row {
+  display: flex; align-items: center; gap: 6px; padding: 6px 0; margin-top: 6px;
+}
+.add-block-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border: 1px dashed var(--mi-gray-300);
+  border-radius: var(--radius-sm); background: transparent;
+  color: var(--mi-gray-400); font-size: 12.5px;
+  cursor: pointer; transition: all var(--transition);
+}
+.add-block-btn:hover { border-color: var(--mi-blue-400); color: var(--mi-blue-500); background: var(--mi-blue-50); }
+
+.block-type-menu {
+  position: absolute; z-index: 50;
+  background: var(--mi-white); border: 1px solid var(--mi-gray-200);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  padding: 5px; min-width: 210px; display: none;
+  max-height: 360px; overflow-y: auto;
+}
+.block-type-menu.visible { display: block; }
+.block-type-option {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 9px; border-radius: var(--radius-sm);
+  cursor: pointer; font-size: 12.5px; transition: background var(--transition);
+}
+.block-type-option:hover { background: var(--mi-blue-50); }
+.block-type-option-icon {
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  background: var(--mi-gray-100); border-radius: 4px; font-size: 13px;
+}
+
+.right-panel {
+  width: 0; overflow: hidden;
+  border-left: 1px solid var(--mi-gray-200);
+  background: var(--mi-white);
+  transition: width 220ms ease;
+  display: flex; flex-direction: column;
+}
+.right-panel.open { width: 320px; min-width: 320px; }
+.right-panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-bottom: 1px solid var(--mi-gray-200);
+}
+.right-panel-title { font-size: 13.5px; font-weight: 600; }
+.right-panel-body { flex: 1; overflow-y: auto; padding: 14px; }
+
+.comment-item {
+  padding: 10px; margin-bottom: 8px;
+  background: var(--mi-gray-50); border-radius: var(--radius-md);
+  border: 1px solid var(--mi-gray-100);
+}
+.comment-header { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.comment-avatar {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; color: white;
+}
+.comment-author { font-size: 12px; font-weight: 600; color: var(--mi-gray-800); }
+.comment-time { font-size: 10.5px; color: var(--mi-gray-400); margin-left: auto; }
+.comment-text { font-size: 12.5px; line-height: 1.5; color: var(--mi-gray-600); }
+.comment-input {
+  width: 100%; border: 1px solid var(--mi-gray-200); border-radius: var(--radius-md);
+  padding: 8px 10px; font-size: 12.5px; resize: none; outline: none;
+  min-height: 56px; transition: border-color var(--transition);
+}
+.comment-input:focus { border-color: var(--mi-blue-400); box-shadow: 0 0 0 3px var(--mi-blue-100); }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(10,22,40,.45);
+  z-index: 100; display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none; transition: opacity 200ms ease;
+}
+.modal-backdrop.visible { opacity: 1; pointer-events: auto; }
+.modal {
+  background: var(--mi-white); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl); width: 92%; max-width: 520px;
+  transform: translateY(10px) scale(.97); transition: transform 200ms ease; overflow: hidden;
+}
+.modal-backdrop.visible .modal { transform: translateY(0) scale(1); }
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid var(--mi-gray-200);
+}
+.modal-title { font-size: 15px; font-weight: 600; }
+.modal-close {
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  border: none; background: var(--mi-gray-100); border-radius: 50%; cursor: pointer;
+  font-size: 14px; color: var(--mi-gray-500);
+}
+.modal-close:hover { background: var(--mi-gray-200); }
+.modal-body { padding: 18px; }
+.modal-footer {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding: 12px 18px; border-top: 1px solid var(--mi-gray-100); background: var(--mi-gray-50);
+}
+
+.share-link-box {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--mi-gray-100); border-radius: var(--radius-sm);
+  padding: 7px 10px; margin: 10px 0;
+}
+.share-link-box input {
+  flex:1; border: none; background: transparent;
+  font-size: 12px; color: var(--mi-gray-700); outline: none;
+  font-family: var(--font-mono);
+}
+.share-link-copy {
+  background: var(--mi-blue-500); color: white; border: none;
+  padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 500; cursor: pointer;
+}
+.share-member {
+  display: flex; align-items: center; gap: 9px; padding: 7px 0;
+}
+.share-member + .share-member { border-top: 1px solid var(--mi-gray-100); }
+.share-member-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 600; color: white;
+}
+.share-member-info { flex: 1; }
+.share-member-name { font-size: 12.5px; font-weight: 500; }
+.share-member-email { font-size: 11px; color: var(--mi-gray-400); }
+.share-member select {
+  border: 1px solid var(--mi-gray-200); border-radius: 4px;
+  padding: 2px 5px; font-size: 11px; background: white; outline: none;
+}
+
+.template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 0; }
+.template-card {
+  border: 1px solid var(--mi-gray-200); border-radius: var(--radius-md);
+  padding: 14px; cursor: pointer; transition: all var(--transition);
+}
+.template-card:hover { border-color: var(--mi-blue-400); box-shadow: 0 0 0 3px var(--mi-blue-100); }
+.template-card-icon { font-size: 22px; margin-bottom: 6px; }
+.template-card-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.template-card-desc { font-size: 11.5px; color: var(--mi-gray-500); line-height: 1.4; }
+
+.ai-modal-body { padding: 18px; }
+.ai-prompt-area {
+  width: 100%; min-height: 100px; border: 1px solid var(--mi-gray-200);
+  border-radius: var(--radius-md); padding: 10px 12px; font-size: 13px;
+  outline: none; resize: vertical; line-height: 1.6;
+}
+.ai-prompt-area:focus { border-color: var(--mi-blue-400); box-shadow: 0 0 0 3px var(--mi-blue-100); }
+.ai-loading {
+  display: none; align-items: center; gap: 8px; padding: 12px 0;
+  font-size: 13px; color: var(--mi-gray-500);
+}
+.ai-loading.visible { display: flex; }
+.ai-spinner {
+  width: 18px; height: 18px; border: 2px solid var(--mi-gray-200);
+  border-top-color: var(--mi-blue-500); border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast {
+  position: fixed; bottom: 20px; right: 20px;
+  background: var(--mi-gray-900); color: white;
+  padding: 10px 18px; border-radius: var(--radius-md);
+  font-size: 12.5px; font-weight: 500;
+  box-shadow: var(--shadow-lg); z-index: 200;
+  transform: translateY(70px); opacity: 0; transition: all 300ms ease;
+}
+.toast.visible { transform: translateY(0); opacity: 1; }
+
+.empty-state {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 40px; text-align: center;
+}
+.empty-state-icon { font-size: 42px; margin-bottom: 14px; opacity: .3; }
+.empty-state-title { font-size: 17px; font-weight: 600; color: var(--mi-gray-700); margin-bottom: 5px; }
+.empty-state-desc { font-size: 13.5px; color: var(--mi-gray-400); margin-bottom: 18px; max-width: 320px; }
+
+
+
+.save-indicator {
+  display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--mi-gray-400);
+}
+.save-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--mi-green-500); }
+
+.word-count { font-size: 11px; color: var(--mi-gray-400); text-align: right; padding: 6px 0; }
+
+.drop-zone {
+  border: 2px dashed var(--mi-blue-300); border-radius: var(--radius-md);
+  padding: 24px; text-align: center; color: var(--mi-blue-500);
+  background: var(--mi-blue-50); margin: 8px 0; font-size: 13px;
+  cursor: pointer; transition: all var(--transition);
+}
+.drop-zone:hover { background: var(--mi-blue-100); border-color: var(--mi-blue-500); }
+.drop-zone.drag-over { background: var(--mi-blue-100); border-color: var(--mi-blue-500); transform: scale(1.01); }
+.drop-zone-icon { font-size: 28px; margin-bottom: 6px; display: block; }
+.drop-zone-sub { font-size: 11px; color: var(--mi-gray-400); margin-top: 4px; }
+
+input[type="file"] { display: none; }
+
+@media print {
+  .sidebar, .topbar, .right-panel, .block-handle,
+  .block-toolbar, .add-block-row, .drop-zone { display: none !important; }
+  .content-area { overflow: visible !important; }
+  .editor-container { max-width: 100%; padding: 20px; }
+  .block:hover { background: transparent; }
+  body { background: white; }
+}
+@keyframes fadeIn { from { opacity:0; transform: translateY(5px); } to { opacity:1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 200ms ease forwards; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-logo">MI</div>
+      <div class="hide-collapsed">
+        <div class="sidebar-brand-text">PRD Studio</div>
+      </div>
+      <button class="sidebar-pin hide-collapsed" id="pinBtn" onclick="togglePin()" title="Pin sidebar">📌</button>
+    </div>
+
+    <input class="search-input hide-collapsed" type="text" placeholder="Search..." id="searchInput" oninput="filterDocs()">
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title hide-collapsed">Documents</div>
+    </div>
+
+    <nav class="sidebar-nav" id="docList"></nav>
+
+    <button class="sidebar-btn" onclick="openTemplateModal()">
+      <span class="sidebar-btn-icon">＋</span>
+      <span class="hide-collapsed">New Document</span>
+    </button>
+
+    <div class="sidebar-footer" onclick="toggleUserEdit(event)">
+      <div class="sidebar-avatar" id="userAvatar">RA</div>
+      <div class="hide-collapsed">
+        <div class="sidebar-user-name" id="displayUserName">Rajesh Agrawal</div>
+        <div class="sidebar-user-role" id="displayUserRole">Product Manager</div>
+      </div>
+      <div class="user-edit-popup" id="userEditPopup">
+        <label>Name
+          <input id="editUserName" value="Rajesh Agrawal" onclick="event.stopPropagation()">
+        </label>
+        <label>Role
+          <input id="editUserRole" value="Product Manager" onclick="event.stopPropagation()">
+        </label>
+        <button class="save-user-btn" onclick="event.stopPropagation();saveUserProfile()">Save Profile</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <div class="topbar-breadcrumb" id="breadcrumb"><span>PRD Studio</span></div>
+        <div class="save-indicator" id="saveIndicator" style="display:none;">
+          <div class="save-dot"></div> Saved
+        </div>
+      </div>
+      <div class="topbar-right" id="topbarActions" style="display:none;">
+        <select id="statusSelect" onchange="updateStatus()" class="btn btn-ghost" style="padding:4px 8px; font-size:11.5px;">
+          <option value="draft">Draft</option>
+          <option value="review">In Review</option>
+          <option value="approved">Approved</option>
+        </select>
+        <button class="btn btn-ai btn-sm" onclick="openAIModal()" title="Generate with Claude AI">✦ AI Write</button>
+        <button class="btn-icon" onclick="togglePanel('comments')" title="Comments">💬</button>
+        <button class="btn-icon" onclick="togglePanel('attachments')" title="Attachments">📎</button>
+        <button class="btn btn-ghost" onclick="openShareModal()">↗ Share</button>
+        <button class="btn btn-primary" onclick="exportPDF()">⬇ Export</button>
+      </div>
+    </header>
+
+    <div style="display:flex; flex:1; overflow:hidden;">
+      <div class="content-area" id="contentArea">
+
+        <div id="welcomeScreen" class="empty-state">
+          <div class="empty-state-icon">📄</div>
+          <div class="empty-state-title">Welcome to PRD Studio</div>
+          <div class="empty-state-desc">Create structured product requirement documents with enterprise-grade organization.</div>
+          <button class="btn btn-primary" onclick="openTemplateModal()">＋ Create Document</button>
+        </div>
+
+        <div id="editorScreen" style="display:none;">
+          <div class="editor-container">
+            <div class="editor-meta">
+              <input class="editor-title" id="docTitle" placeholder="Untitled Document" oninput="onTitleChange()">
+              <div class="editor-meta-row">
+                <div class="meta-field">👤 <input type="text" id="metaOwner" value="Rajesh Agrawal" onchange="saveDoc()" style="width:120px;"></div>
+                <div class="meta-field">📅 <span id="metaCreated"></span></div>
+                <div class="meta-field">🏷 <select id="metaPriority" onchange="saveDoc()"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></div>
+                <div class="meta-field">📁 <select id="metaCategory" onchange="saveDoc()"><option value="gst">GST</option><option value="einvoice">E-Invoice</option><option value="eway">E-Way Bill</option><option value="platform">Platform</option><option value="other">Other</option></select></div>
+              </div>
+            </div>
+
+            <div class="block-list" id="blockList"></div>
+
+            <div class="add-block-row">
+              <button class="add-block-btn" onclick="showBlockMenu(event)">＋ Add block</button>
+              <span style="font-size:11px; color:var(--mi-gray-400);">Type / for commands</span>
+            </div>
+
+            <div class="drop-zone" id="globalDropZone"
+              ondragover="event.preventDefault();this.classList.add('drag-over')"
+              ondragleave="this.classList.remove('drag-over')"
+              ondrop="handleFileDrop(event)"
+              onclick="document.getElementById('globalFileInput').click()">
+              <span class="drop-zone-icon">📎</span>
+              Drop images, videos, or files here — or click to browse
+              <div class="drop-zone-sub">Supports JPG, PNG, GIF, MP4, WEBM, PDF, DOCX and more</div>
+            </div>
+            <input type="file" id="globalFileInput" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv" onchange="handleFileSelect(this.files)">
+
+            <div class="word-count" id="wordCount"></div>
+
+
+          </div>
+        </div>
+      </div>
+
+      <div class="right-panel" id="rightPanel">
+        <div class="right-panel-header">
+          <div class="right-panel-title" id="panelTitle">Comments</div>
+          <button class="modal-close" onclick="closePanel()">✕</button>
+        </div>
+        <div class="right-panel-body" id="panelBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="block-type-menu" id="blockTypeMenu">
+  <div class="block-type-option" onclick="addBlock('paragraph')"><div class="block-type-option-icon">¶</div><div><div style="font-weight:500;">Text</div><div style="font-size:10px;color:var(--mi-gray-400)">Paragraph</div></div></div>
+  <div class="block-type-option" onclick="addBlock('heading1')"><div class="block-type-option-icon" style="font-weight:700;">H1</div><div><div style="font-weight:500;">Heading 1</div><div style="font-size:10px;color:var(--mi-gray-400)">Section title</div></div></div>
+  <div class="block-type-option" onclick="addBlock('heading2')"><div class="block-type-option-icon" style="font-weight:700;">H2</div><div><div style="font-weight:500;">Heading 2</div><div style="font-size:10px;color:var(--mi-gray-400)">Subsection</div></div></div>
+  <div class="block-type-option" onclick="addBlock('heading3')"><div class="block-type-option-icon" style="font-weight:700;">H3</div><div><div style="font-weight:500;">Heading 3</div><div style="font-size:10px;color:var(--mi-gray-400)">Minor heading</div></div></div>
+  <div class="block-type-option" onclick="addBlock('bullet')"><div class="block-type-option-icon">•</div><div><div style="font-weight:500;">Bullet</div><div style="font-size:10px;color:var(--mi-gray-400)">List item</div></div></div>
+  <div class="block-type-option" onclick="addBlock('checklist')"><div class="block-type-option-icon">☑</div><div><div style="font-weight:500;">Checklist</div><div style="font-size:10px;color:var(--mi-gray-400)">Task</div></div></div>
+  <div class="block-type-option" onclick="addBlock('quote')"><div class="block-type-option-icon">"</div><div><div style="font-weight:500;">Quote</div><div style="font-size:10px;color:var(--mi-gray-400)">Callout quote</div></div></div>
+  <div class="block-type-option" onclick="addBlock('code')"><div class="block-type-option-icon">&lt;/&gt;</div><div><div style="font-weight:500;">Code</div><div style="font-size:10px;color:var(--mi-gray-400)">Snippet</div></div></div>
+  <div class="block-type-option" onclick="addBlock('callout')"><div class="block-type-option-icon">💡</div><div><div style="font-weight:500;">Callout</div><div style="font-size:10px;color:var(--mi-gray-400)">Info box</div></div></div>
+  <div class="block-type-option" onclick="addBlock('divider')"><div class="block-type-option-icon">—</div><div><div style="font-weight:500;">Divider</div><div style="font-size:10px;color:var(--mi-gray-400)">Line</div></div></div>
+  <div class="block-type-option" onclick="document.getElementById('inlineImageInput').click()"><div class="block-type-option-icon">🖼</div><div><div style="font-weight:500;">Image</div><div style="font-size:10px;color:var(--mi-gray-400)">Upload image</div></div></div>
+  <div class="block-type-option" onclick="document.getElementById('inlineVideoInput').click()"><div class="block-type-option-icon">🎬</div><div><div style="font-weight:500;">Video</div><div style="font-size:10px;color:var(--mi-gray-400)">Upload video</div></div></div>
+  <div class="block-type-option" onclick="document.getElementById('inlineFileInput').click()"><div class="block-type-option-icon">📄</div><div><div style="font-weight:500;">File</div><div style="font-size:10px;color:var(--mi-gray-400)">Attach file</div></div></div>
+</div>
+<input type="file" id="inlineImageInput" accept="image/*" onchange="handleInlineMedia(this.files,'image')">
+<input type="file" id="inlineVideoInput" accept="video/*" onchange="handleInlineMedia(this.files,'video')">
+<input type="file" id="inlineFileInput" accept="*/*" onchange="handleInlineMedia(this.files,'file')">
+
+<div class="modal-backdrop" id="shareModal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Share Document</div><button class="modal-close" onclick="closeModal('shareModal')">✕</button></div>
+    <div class="modal-body">
+      <div style="font-size:12px; color:var(--mi-gray-600); margin-bottom:6px;">Share link</div>
+      <div class="share-link-box">
+        <input id="shareLink" readonly value="">
+        <button class="share-link-copy" onclick="copyShareLink()">Copy</button>
+      </div>
+      <div style="font-size:12px; color:var(--mi-gray-600); margin:12px 0 6px;">Team members</div>
+      <div class="share-member"><div class="share-member-avatar" style="background:linear-gradient(135deg,#2563eb,#7c3aed)">RA</div><div class="share-member-info"><div class="share-member-name">Rajesh Agrawal</div><div class="share-member-email">rajesh@mastersindia.com</div></div><select><option>Owner</option></select></div>
+      <div class="share-member"><div class="share-member-avatar" style="background:linear-gradient(135deg,#16a34a,#059669)">PK</div><div class="share-member-info"><div class="share-member-name">Priya Kapoor</div><div class="share-member-email">priya@mastersindia.com</div></div><select><option>Editor</option><option>Viewer</option></select></div>
+      <div class="share-member"><div class="share-member-avatar" style="background:linear-gradient(135deg,#d97706,#dc2626)">AM</div><div class="share-member-info"><div class="share-member-name">Amit Mehta</div><div class="share-member-email">amit@mastersindia.com</div></div><select><option>Viewer</option><option>Editor</option></select></div>
+
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('shareModal')">Close</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="templateModal">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-header"><div class="modal-title">New Document</div><button class="modal-close" onclick="closeModal('templateModal')">✕</button></div>
+    <div class="modal-body"><div style="font-size:12px; color:var(--mi-gray-500); margin-bottom:8px;">Choose a template</div><div class="template-grid" id="templateGrid"></div></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="aiModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">
+      <div class="modal-title">✦ Generate PRD with Claude</div>
+      <button class="modal-close" onclick="closeModal('aiModal')">✕</button>
+    </div>
+    <div class="ai-modal-body">
+      <div style="font-size:12px; color:var(--mi-gray-500); margin-bottom:8px;">Describe your product feature and Claude will generate a structured PRD directly into the current document.</div>
+      <textarea class="ai-prompt-area" id="aiPrompt" placeholder="e.g. Build a GSTR-1 auto-filing feature that allows businesses to auto-populate, validate and submit returns. Target users are CAs and enterprise tax teams. Must support bulk filing and error correction workflows."></textarea>
+      <div class="ai-loading" id="aiLoading">
+        <div class="ai-spinner"></div>
+        Claude is generating your PRD...
+      </div>
+      <div style="display:flex;gap:6px;margin-top:12px;">
+        <select id="aiTemplate" class="btn btn-ghost" style="flex:1;">
+          <option value="full-prd">Full PRD</option>
+          <option value="feature-spec">Feature Spec</option>
+          <option value="user-stories">User Stories</option>
+          <option value="technical-design">Technical Design</option>
+        </select>
+        <button class="btn btn-ai" onclick="generateWithAI()" id="aiGenBtn">✦ Generate</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var STORE_KEY = "prd_studio_v2";
+var USER_KEY = "prd_studio_user";
+var state = { documents: [], activeDocId: null, panelMode: null };
+var userProfile = { name: "Rajesh Agrawal", role: "Product Manager" };
+
+var TEMPLATES = {
+  blank: { name: "Blank", icon: "📄", desc: "Start from scratch", blocks: [{ id: gid(), type: "paragraph", content: "" }] },
+  prd: { name: "Product Requirements", icon: "📋", desc: "Full PRD with all sections", blocks: [
+    { id:gid(), type:"heading1", content:"Overview" },
+    { id:gid(), type:"paragraph", content:"Provide a high-level summary of the product feature or initiative." },
+    { id:gid(), type:"heading1", content:"Problem Statement" },
+    { id:gid(), type:"paragraph", content:"Describe the user pain point or business problem." },
+    { id:gid(), type:"heading1", content:"Goals & Success Metrics" },
+    { id:gid(), type:"bullet", content:"Primary KPI: Define the main metric" },
+    { id:gid(), type:"bullet", content:"Secondary KPI: Supporting metrics" },
+    { id:gid(), type:"heading1", content:"User Personas" },
+    { id:gid(), type:"callout", content:"Persona 1 — Enterprise CFO: Needs real-time GST compliance visibility." },
+    { id:gid(), type:"heading1", content:"Functional Requirements" },
+    { id:gid(), type:"heading2", content:"Must-Have (P0)" },
+    { id:gid(), type:"checklist", content:"Requirement 1 — Detail with acceptance criteria" },
+    { id:gid(), type:"checklist", content:"Requirement 2 — Detail with acceptance criteria" },
+    { id:gid(), type:"heading2", content:"Nice-to-Have (P1)" },
+    { id:gid(), type:"checklist", content:"Enhancement 1" },
+    { id:gid(), type:"heading1", content:"Technical Architecture" },
+    { id:gid(), type:"paragraph", content:"System design, data models, APIs." },
+    { id:gid(), type:"code", content:"POST /api/v1/gst/returns\n{\n  \"gstin\": \"29ABCDE1234F1Z5\",\n  \"return_type\": \"GSTR1\"\n}" },
+    { id:gid(), type:"heading1", content:"Non-Functional Requirements" },
+    { id:gid(), type:"bullet", content:"Performance: Page load < 2s" },
+    { id:gid(), type:"bullet", content:"Security: SOC2, encryption at rest" },
+    { id:gid(), type:"heading1", content:"Timeline & Milestones" },
+    { id:gid(), type:"paragraph", content:"Phase 1 (Wk 1-2): Design | Phase 2 (Wk 3-6): Dev | Phase 3 (Wk 7-8): QA & Launch" }
+  ]},
+  gst: { name: "GST Feature Spec", icon: "🧾", desc: "GST compliance template", blocks: [
+    { id:gid(), type:"heading1", content:"GST Feature Specification" },
+    { id:gid(), type:"callout", content:"Feature: [Name] | Module: [Returns / E-Invoice / E-Way Bill]" },
+    { id:gid(), type:"heading1", content:"Regulatory Context" },
+    { id:gid(), type:"paragraph", content:"Cite relevant GST circular or notification." },
+    { id:gid(), type:"heading1", content:"Business Logic" },
+    { id:gid(), type:"code", content:"{\n  \"gstin\": \"string (15 chars)\",\n  \"supply_type\": \"B2B | B2C | EXPORT\",\n  \"tax_rate\": \"5 | 12 | 18 | 28\"\n}" },
+    { id:gid(), type:"heading2", content:"Validation Rules" },
+    { id:gid(), type:"checklist", content:"GSTIN format validation" },
+    { id:gid(), type:"checklist", content:"Invoice value > 0" },
+    { id:gid(), type:"heading1", content:"Testing Criteria" },
+    { id:gid(), type:"paragraph", content:"Boundary values and sandbox testing." }
+  ]},
+  release: { name: "Release Notes", icon: "🚀", desc: "Changelog template", blocks: [
+    { id:gid(), type:"heading1", content:"Release Notes — v0.0.0" },
+    { id:gid(), type:"heading2", content:"New Features" },
+    { id:gid(), type:"bullet", content:"Feature description" },
+    { id:gid(), type:"heading2", content:"Improvements" },
+    { id:gid(), type:"bullet", content:"Improvement description" },
+    { id:gid(), type:"heading2", content:"Bug Fixes" },
+    { id:gid(), type:"bullet", content:"Fix description" },
+    { id:gid(), type:"heading2", content:"Known Issues" },
+    { id:gid(), type:"paragraph", content:"Document limitations." }
+  ]}
+};
+
+var DUMMY_COMMENTS = [
+  { id:"c1", author:"Priya Kapoor", initials:"PK", color:"linear-gradient(135deg,#16a34a,#059669)", text:"GSTIN validation needs the latest CBIC circular reference.", time:"2h ago" },
+  { id:"c2", author:"Amit Mehta", initials:"AM", color:"linear-gradient(135deg,#d97706,#dc2626)", text:"Add backward compatibility section for v1 API consumers.", time:"5h ago" }
+];
+
+function gid() { return "b_" + Math.random().toString(36).substr(2,9); }
+function escHtml(s) { var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML; }
+function formatDate(iso) { if(!iso) return "—"; return new Date(iso).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); }
+function formatTimeAgo(iso) {
+  if(!iso) return "—";
+  var m=Math.floor((Date.now()-new Date(iso).getTime())/60000);
+  if(m<1) return "just now"; if(m<60) return m+"m ago";
+  var h=Math.floor(m/60); if(h<24) return h+"h ago";
+  return Math.floor(h/24)+"d ago";
+}
+
+function loadState() {
+  try {
+    var r=localStorage.getItem(STORE_KEY);
+    if(r){ var p=JSON.parse(r); state.documents=p.documents||[]; state.activeDocId=p.activeDocId||null; }
+    var u=localStorage.getItem(USER_KEY);
+    if(u) userProfile=JSON.parse(u);
+  } catch(e){}
+}
+function persistState() {
+  try { localStorage.setItem(STORE_KEY,JSON.stringify({documents:state.documents,activeDocId:state.activeDocId})); flashSave(); } catch(e){}
+}
+function flashSave() {
+  var el=document.getElementById("saveIndicator"); el.style.display="flex";
+  clearTimeout(el._t); el._t=setTimeout(function(){ el.style.display="none"; },2000);
+}
+function showToast(msg) {
+  var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("visible");
+  clearTimeout(t._t); t._t=setTimeout(function(){ t.classList.remove("visible"); },2500);
+}
+function getDoc() { return state.documents.find(function(d){ return d.id===state.activeDocId; }); }
+
+function togglePin() {
+  var sb=document.getElementById("sidebar");
+  sb.classList.toggle("pinned");
+  var btn=document.getElementById("pinBtn");
+  btn.classList.toggle("active");
+}
+
+function loadUserUI() {
+  document.getElementById("editUserName").value=userProfile.name;
+  document.getElementById("editUserRole").value=userProfile.role;
+  document.getElementById("displayUserName").textContent=userProfile.name;
+  document.getElementById("displayUserRole").textContent=userProfile.role;
+  var initials=userProfile.name.split(" ").map(function(w){return w[0]||"";}).join("").toUpperCase().substr(0,2);
+  document.getElementById("userAvatar").textContent=initials;
+}
+function toggleUserEdit(e) {
+  e.stopPropagation();
+  document.getElementById("userEditPopup").classList.toggle("visible");
+}
+function saveUserProfile() {
+  userProfile.name=document.getElementById("editUserName").value.trim()||"User";
+  userProfile.role=document.getElementById("editUserRole").value.trim()||"Member";
+  localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
+  loadUserUI();
+  document.getElementById("userEditPopup").classList.remove("visible");
+  showToast("Profile updated");
+}
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".sidebar-footer")) document.getElementById("userEditPopup").classList.remove("visible");
+});
+
+function renderDocList() {
+  var el=document.getElementById("docList");
+  var q=(document.getElementById("searchInput").value||"").toLowerCase();
+  var docs=state.documents.filter(function(d){ return !q||d.title.toLowerCase().indexOf(q)!==-1; });
+  if(!docs.length){ el.innerHTML='<div style="padding:14px 8px;font-size:11.5px;color:var(--mi-gray-500);text-align:center;">'+(q?"No matches":"No documents")+'</div>'; return; }
+  el.innerHTML=docs.map(function(d){
+    var icon=d.template==="prd"?"📋":d.template==="gst"?"🧾":d.template==="release"?"🚀":"📄";
+    var a=d.id===state.activeDocId?" active":"";
+    var badge=d.status==="review"?'<span class="doc-item-badge" style="background:rgba(37,99,235,.15);color:#5b8def;">Review</span>':d.status==="approved"?'<span class="doc-item-badge" style="background:rgba(22,163,74,.15);color:#16a34a;">Done</span>':"";
+    return '<div class="doc-item'+a+'" onclick="openDoc(\''+d.id+'\')"><span class="doc-item-icon">'+icon+'</span><span class="doc-item-name hide-collapsed">'+escHtml(d.title||"Untitled")+'</span>'+badge+'<button class="doc-item-delete hide-collapsed" onclick="event.stopPropagation();deleteDoc(\''+d.id+'\')" title="Delete">✕</button></div>';
+  }).join("");
+}
+function filterDocs(){ renderDocList(); }
+
+function openTemplateModal() {
+  var g=document.getElementById("templateGrid");
+  g.innerHTML=Object.keys(TEMPLATES).map(function(k){
+    var t=TEMPLATES[k];
+    return '<div class="template-card" onclick="createFromTemplate(\''+k+'\')"><div class="template-card-icon">'+t.icon+'</div><div class="template-card-name">'+t.name+'</div><div class="template-card-desc">'+t.desc+'</div></div>';
+  }).join("");
+  openModal("templateModal");
+}
+function createFromTemplate(k) {
+  var t=TEMPLATES[k];
+  var doc={
+    id:"doc_"+Date.now(), title:k==="blank"?"":t.name, template:k, status:"draft",
+    priority:"medium", category:k==="gst"?"gst":"platform", owner:userProfile.name,
+    created:new Date().toISOString(), updated:new Date().toISOString(),
+    blocks:JSON.parse(JSON.stringify(t.blocks)).map(function(b){b.id=gid();return b;}),
+    comments:k!=="blank"?JSON.parse(JSON.stringify(DUMMY_COMMENTS)):[], attachments:[],
+    versions:[{time:new Date().toISOString(),label:"Created",author:userProfile.name}]
+  };
+  state.documents.unshift(doc); state.activeDocId=doc.id;
+  persistState(); closeModal("templateModal"); render();
+  showToast("Created: "+t.name);
+}
+function openDoc(id){ state.activeDocId=id; persistState(); render(); }
+function deleteDoc(id){
+  if(!confirm("Delete permanently?")) return;
+  state.documents=state.documents.filter(function(d){return d.id!==id;});
+  if(state.activeDocId===id) state.activeDocId=null;
+  persistState(); render(); showToast("Deleted");
+}
+
+function render() {
+  renderDocList();
+  var doc=getDoc();
+  var w=document.getElementById("welcomeScreen"), e=document.getElementById("editorScreen"), a=document.getElementById("topbarActions"), bc=document.getElementById("breadcrumb");
+  if(!doc){ w.style.display=""; e.style.display="none"; a.style.display="none"; bc.innerHTML="<span>PRD Studio</span>"; closePanel(); return; }
+  w.style.display="none"; e.style.display=""; a.style.display="flex";
+  bc.innerHTML='PRD Studio <span style="margin:0 3px;color:var(--mi-gray-300);">/</span> <span>'+escHtml(doc.title||"Untitled")+'</span>';
+  document.getElementById("docTitle").value=doc.title;
+  document.getElementById("metaOwner").value=doc.owner;
+  document.getElementById("metaCreated").textContent=formatDate(doc.created);
+  document.getElementById("metaPriority").value=doc.priority;
+  document.getElementById("metaCategory").value=doc.category;
+  document.getElementById("statusSelect").value=doc.status;
+  renderBlocks(); updateWordCount();
+  if(state.panelMode) renderPanel(state.panelMode);
+}
+
+function renderBlocks() {
+  var doc=getDoc(); if(!doc) return;
+  var el=document.getElementById("blockList");
+  el.innerHTML=doc.blocks.map(function(block){
+    if(block.type==="image" || block.type==="video") {
+      var mediaTag = block.type==="image"
+        ? '<img src="'+escHtml(block.dataUrl)+'" alt="'+escHtml(block.fileName||"image")+'" style="max-width:100%;border-radius:8px;">'
+        : '<video src="'+escHtml(block.dataUrl)+'" controls style="max-width:100%;border-radius:8px;"></video>';
+      return '<div class="block fade-in" data-block-id="'+block.id+'"><button class="block-handle">⠿</button><div class="block-toolbar"><button class="toolbar-btn" title="Move Up" onmousedown="event.preventDefault();moveBlock(\''+block.id+'\',-1)">↑</button><button class="toolbar-btn" title="Move Down" onmousedown="event.preventDefault();moveBlock(\''+block.id+'\',1)">↓</button><button class="toolbar-btn" title="Delete" onmousedown="event.preventDefault();deleteBlock(\''+block.id+'\')" style="color:var(--mi-red-500)">✕</button></div><div class="block-content" data-type="image" tabindex="0">'+mediaTag+'<div style="font-size:11px;color:var(--mi-gray-400);margin-top:4px;">'+escHtml(block.fileName||"")+'</div></div></div>';
+    }
+    if(block.type==="file-embed") {
+      var fIcon = block.fileName.match(/\.pdf$/i)?"📕":block.fileName.match(/\.(doc|docx)$/i)?"📘":block.fileName.match(/\.(xls|xlsx|csv)$/i)?"📗":"📄";
+      return '<div class="block fade-in" data-block-id="'+block.id+'"><button class="block-handle">⠿</button><div class="block-toolbar"><button class="toolbar-btn" title="Move Up" onmousedown="event.preventDefault();moveBlock(\''+block.id+'\',-1)">↑</button><button class="toolbar-btn" title="Move Down" onmousedown="event.preventDefault();moveBlock(\''+block.id+'\',1)">↓</button><button class="toolbar-btn" title="Delete" onmousedown="event.preventDefault();deleteBlock(\''+block.id+'\')" style="color:var(--mi-red-500)">✕</button></div><div class="block-content" data-type="file-embed" tabindex="0"><span class="file-embed-icon">'+fIcon+'</span><div class="file-embed-info"><div class="file-embed-name">'+escHtml(block.fileName)+'</div><div class="file-embed-size">'+block.fileSize+'</div></div><a class="file-embed-dl" href="'+escHtml(block.dataUrl)+'" download="'+escHtml(block.fileName)+'">Download</a></div></div>';
+    }
+    var ph = block.type==="heading1"?"Heading 1":block.type==="heading2"?"Heading 2":block.type==="heading3"?"Heading 3":block.type==="code"?"Write code...":block.type==="quote"?"Quote...":block.type==="callout"?"Callout...":block.type==="checklist"?"Task...":block.type==="bullet"?"List item...":"Type something...";
+    var isDivider=block.type==="divider";
+    var ed=isDivider?"":"contenteditable=\"true\"";
+    var tb=isDivider?"":'<div class="block-toolbar"><button class="toolbar-btn" title="Bold" onmousedown="event.preventDefault();execFmt(\'bold\')"><b>B</b></button><button class="toolbar-btn" title="Italic" onmousedown="event.preventDefault();execFmt(\'italic\')"><i>I</i></button><button class="toolbar-btn" title="Underline" onmousedown="event.preventDefault();execFmt(\'underline\')"><u>U</u></button><div class="toolbar-sep"></div><button class="toolbar-btn" title="Link" onmousedown="event.preventDefault();insertLink()">🔗</button><div class="toolbar-sep"></div><button class="toolbar-btn" onmousedown="event.preventDefault();moveBlock(\''+block.id+'\',-1)">↑</button><button class="toolbar-btn" onmousedown="event.preventDefault();moveBlock(\''+block.id+'\',1)">↓</button><button class="toolbar-btn" onmousedown="event.preventDefault();deleteBlock(\''+block.id+'\')" style="color:var(--mi-red-500)">✕</button></div>';
+    return '<div class="block fade-in" data-block-id="'+block.id+'"><button class="block-handle">⠿</button>'+tb+'<div class="block-content" '+ed+' data-type="'+block.type+'" data-placeholder="'+ph+'" oninput="onBlockInput(\''+block.id+'\',this)" onkeydown="onBlockKey(event,\''+block.id+'\')">'+(isDivider?"":block.content)+'</div></div>';
+  }).join("");
+}
+
+function onBlockInput(bid,el) {
+  var doc=getDoc(); if(!doc) return;
+  var b=doc.blocks.find(function(x){return x.id===bid;});
+  if(b){ b.content=el.innerHTML; doc.updated=new Date().toISOString(); debSave(); updateWordCount(); }
+}
+function onBlockKey(e,bid) {
+  var doc=getDoc(); if(!doc) return;
+  if(e.key==="Enter"&&!e.shiftKey&&e.target.getAttribute("data-type")!=="code"){
+    e.preventDefault();
+    var i=doc.blocks.findIndex(function(x){return x.id===bid;});
+    var nb={id:gid(),type:"paragraph",content:""};
+    doc.blocks.splice(i+1,0,nb); persistState(); renderBlocks();
+    var ne=document.querySelector('[data-block-id="'+nb.id+'"] .block-content');
+    if(ne) ne.focus();
+  }
+  if(e.key==="Backspace"&&e.target.textContent===""){
+    e.preventDefault();
+    var i=doc.blocks.findIndex(function(x){return x.id===bid;});
+    if(doc.blocks.length>1){ doc.blocks.splice(i,1); persistState(); renderBlocks();
+      var pe=document.querySelectorAll(".block-content")[Math.max(0,i-1)];
+      if(pe&&pe.getAttribute("contenteditable")) pe.focus();
+    }
+  }
+  if(e.key==="/"&&e.target.textContent===""){
+    e.preventDefault();
+    var r=e.target.getBoundingClientRect();
+    showBlockMenuAt(r.left,r.bottom+4,bid);
+  }
+}
+var _st; function debSave(){ clearTimeout(_st); _st=setTimeout(function(){persistState();},400); }
+function onTitleChange(){ var d=getDoc(); if(!d) return; d.title=document.getElementById("docTitle").value; d.updated=new Date().toISOString(); debSave(); renderDocList(); }
+function updateStatus(){ var d=getDoc(); if(!d) return; d.status=document.getElementById("statusSelect").value; persistState(); renderDocList(); showToast("Status: "+d.status); }
+function saveDoc(){ var d=getDoc(); if(!d) return; d.owner=document.getElementById("metaOwner").value; d.priority=document.getElementById("metaPriority").value; d.category=document.getElementById("metaCategory").value; d.updated=new Date().toISOString(); persistState(); }
+function updateWordCount(){ var d=getDoc(); if(!d) return; var t=d.blocks.map(function(b){return b.content||"";}).join(" ").replace(/<[^>]*>/g,"").trim(); var w=t?t.split(/\s+/).length:0; document.getElementById("wordCount").textContent=w+" words · "+d.blocks.length+" blocks · "+formatTimeAgo(d.updated); }
+
+function showBlockMenu(e){ var r=e.target.getBoundingClientRect(); showBlockMenuAt(r.left,r.bottom+4,null); }
+var _insertAfter=null;
+function showBlockMenuAt(x,y,after){ _insertAfter=after; var m=document.getElementById("blockTypeMenu"); m.style.left=x+"px"; m.style.top=y+"px"; m.classList.add("visible"); setTimeout(function(){ document.addEventListener("click",hideBlockMenu,{once:true}); },0); }
+function hideBlockMenu(){ document.getElementById("blockTypeMenu").classList.remove("visible"); }
+function addBlock(type){ hideBlockMenu(); var d=getDoc(); if(!d) return; var nb={id:gid(),type:type,content:""}; if(_insertAfter){var i=d.blocks.findIndex(function(x){return x.id===_insertAfter;}); d.blocks.splice(i+1,0,nb);}else{d.blocks.push(nb);} _insertAfter=null; persistState(); renderBlocks(); if(type!=="divider"){var ne=document.querySelector('[data-block-id="'+nb.id+'"] .block-content'); if(ne) ne.focus();} }
+function moveBlock(bid,dir){ var d=getDoc(); if(!d) return; var i=d.blocks.findIndex(function(x){return x.id===bid;}); var ni=i+dir; if(ni<0||ni>=d.blocks.length) return; var t=d.blocks[i]; d.blocks[i]=d.blocks[ni]; d.blocks[ni]=t; persistState(); renderBlocks(); }
+function deleteBlock(bid){ var d=getDoc(); if(!d||d.blocks.length<=1) return; d.blocks=d.blocks.filter(function(x){return x.id!==bid;}); persistState(); renderBlocks(); }
+function execFmt(c){ document.execCommand(c,false,null); }
+function insertLink(){ var u=prompt("Enter URL:"); if(u) document.execCommand("createLink",false,u); }
+
+function readFileAsDataUrl(file,cb){
+  var r=new FileReader();
+  r.onload=function(){ cb(r.result); };
+  r.readAsDataURL(file);
+}
+function formatSize(bytes){
+  if(bytes<1024) return bytes+" B";
+  if(bytes<1048576) return (bytes/1024).toFixed(1)+" KB";
+  return (bytes/1048576).toFixed(1)+" MB";
+}
+
+function handleInlineMedia(files,kind){
+  hideBlockMenu();
+  if(!files||!files.length) return;
+  var doc=getDoc(); if(!doc) return;
+  Array.from(files).forEach(function(file){
+    readFileAsDataUrl(file,function(dataUrl){
+      var blockType = kind==="image"?"image":kind==="video"?"video":"file-embed";
+      var nb = { id:gid(), type:blockType, content:"", dataUrl:dataUrl, fileName:file.name, fileSize:formatSize(file.size) };
+      if(_insertAfter){var i=doc.blocks.findIndex(function(x){return x.id===_insertAfter;}); doc.blocks.splice(i+1,0,nb);} else { doc.blocks.push(nb); }
+      _insertAfter=null;
+      persistState(); renderBlocks();
+      showToast("Added: "+file.name);
+    });
+  });
+}
+
+function handleFileDrop(e){
+  e.preventDefault();
+  e.currentTarget.classList.remove("drag-over");
+  var files=e.dataTransfer.files;
+  if(!files||!files.length) return;
+  handleFileSelect(files);
+}
+function handleFileSelect(files){
+  if(!files||!files.length) return;
+  var doc=getDoc(); if(!doc) return;
+  Array.from(files).forEach(function(file){
+    readFileAsDataUrl(file,function(dataUrl){
+      var isImage=/^image\//i.test(file.type);
+      var isVideo=/^video\//i.test(file.type);
+      var blockType=isImage?"image":isVideo?"video":"file-embed";
+      var nb={id:gid(),type:blockType,content:"",dataUrl:dataUrl,fileName:file.name,fileSize:formatSize(file.size)};
+      doc.blocks.push(nb);
+      persistState(); renderBlocks();
+      showToast("Added: "+file.name);
+    });
+  });
+}
+
+function togglePanel(mode){ if(state.panelMode===mode){ closePanel(); return; } state.panelMode=mode; document.getElementById("rightPanel").classList.add("open"); renderPanel(mode); }
+function closePanel(){ state.panelMode=null; document.getElementById("rightPanel").classList.remove("open"); }
+function renderPanel(mode){
+  var doc=getDoc(); if(!doc) return;
+  var title=document.getElementById("panelTitle"), body=document.getElementById("panelBody");
+  if(mode==="comments"){
+    title.textContent="Comments ("+doc.comments.length+")";
+    body.innerHTML=doc.comments.map(function(c){
+      return '<div class="comment-item"><div class="comment-header"><div class="comment-avatar" style="background:'+c.color+'">'+c.initials+'</div><span class="comment-author">'+escHtml(c.author)+'</span><span class="comment-time">'+c.time+'</span></div><div class="comment-text">'+escHtml(c.text)+'</div></div>';
+    }).join("")+'<div style="margin-top:10px;"><textarea class="comment-input" id="commentInput" placeholder="Add a comment..."></textarea><button class="btn btn-primary btn-sm" style="margin-top:6px;width:100%;" onclick="addComment()">Post</button></div>';
+  }
+  if(mode==="attachments"){
+    title.textContent="Files ("+doc.attachments.length+")";
+    var fileBlocks=doc.blocks.filter(function(b){return b.type==="image"||b.type==="video"||b.type==="file-embed";});
+    body.innerHTML='<div style="font-size:11px;color:var(--mi-gray-400);margin-bottom:8px;">Embedded in document: '+fileBlocks.length+' files</div>'+fileBlocks.map(function(fb){
+      var ic=fb.type==="image"?"🖼":fb.type==="video"?"🎬":"📄";
+      return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--mi-gray-100);"><span style="font-size:18px;">'+ic+'</span><div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+escHtml(fb.fileName||"Media")+'</div><div style="font-size:10px;color:var(--mi-gray-400);">'+(fb.fileSize||"")+'</div></div></div>';
+    }).join("");
+  }
+}
+function addComment(){ var d=getDoc(); if(!d) return; var inp=document.getElementById("commentInput"); var t=inp.value.trim(); if(!t) return; var initials=userProfile.name.split(" ").map(function(w){return w[0]||"";}).join("").toUpperCase().substr(0,2); d.comments.push({id:"c_"+Date.now(),author:userProfile.name,initials:initials,color:"linear-gradient(135deg,#2563eb,#7c3aed)",text:t,time:"Just now"}); persistState(); renderPanel("comments"); showToast("Comment added"); }
+
+function openShareModal(){ var d=getDoc(); if(!d) return; document.getElementById("shareLink").value="https://prd.mastersindia.co/shared/"+d.id; openModal("shareModal"); }
+function copyShareLink(){ var inp=document.getElementById("shareLink"); inp.select(); try{document.execCommand("copy");}catch(e){} showToast("Link copied"); }
+function exportPDF(){ closePanel(); showToast("Preparing PDF..."); setTimeout(function(){window.print();},300); }
+function openModal(id){ document.getElementById(id).classList.add("visible"); }
+function closeModal(id){ document.getElementById(id).classList.remove("visible"); }
+
+function openAIModal(){ openModal("aiModal"); }
+function generateWithAI(){
+  var prompt=document.getElementById("aiPrompt").value.trim();
+  if(!prompt){ showToast("Please describe the feature first"); return; }
+  var templateType=document.getElementById("aiTemplate").value;
+  var doc=getDoc(); if(!doc) return;
+
+  document.getElementById("aiLoading").classList.add("visible");
+  document.getElementById("aiGenBtn").disabled=true;
+
+  var systemMsg = "You are a Senior Product Manager at Masters India, a leading GST compliance SaaS company. Generate structured PRD content. Output ONLY a JSON array of blocks. Each block: {\"type\":\"heading1\"|\"heading2\"|\"heading3\"|\"paragraph\"|\"bullet\"|\"checklist\"|\"callout\"|\"code\"|\"quote\", \"content\":\"text\"}. No markdown, no explanation, just JSON.";
+
+  var templateHint = "";
+  if(templateType==="full-prd") templateHint="Generate a full PRD with: Overview, Problem Statement, Goals & KPIs, User Personas, Functional Requirements (P0/P1), Technical Architecture (with sample API), Non-Functional Requirements, Dependencies, Timeline.";
+  else if(templateType==="feature-spec") templateHint="Generate a feature spec with: Feature Overview, Business Logic, Input/Output Schema (as code block), Validation Rules (as checklist), Error Handling, Testing Criteria.";
+  else if(templateType==="user-stories") templateHint="Generate user stories in the format 'As a [persona], I want [goal] so that [benefit]'. Include acceptance criteria as checklists. Cover 6-8 stories.";
+  else if(templateType==="technical-design") templateHint="Generate a technical design doc with: Architecture Overview, Data Models (code blocks), API Endpoints (code blocks), Sequence Flow, Infrastructure, Security, Scalability.";
+
+  fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 4000,
+      messages: [
+        { role: "user", content: systemMsg + "\n\n" + templateHint + "\n\nProduct/Feature description:\n" + prompt }
+      ]
+    })
+  })
+  .then(function(res){ return res.json(); })
+  .then(function(data){
+    document.getElementById("aiLoading").classList.remove("visible");
+    document.getElementById("aiGenBtn").disabled=false;
+
+    var text = "";
+    if(data.content && data.content.length) {
+      text = data.content.map(function(c){ return c.text||""; }).join("");
+    }
+
+    var blocks = [];
+    try {
+      var clean = text.replace(/```json|```/g,"").trim();
+      blocks = JSON.parse(clean);
+    } catch(e) {
+      var lines = text.split("\n").filter(function(l){return l.trim();});
+      lines.forEach(function(line){
+        blocks.push({type:"paragraph", content:line});
+      });
+    }
+
+    if(blocks.length) {
+      blocks.forEach(function(b){
+        doc.blocks.push({ id:gid(), type:b.type||"paragraph", content:b.content||"" });
+      });
+      doc.updated = new Date().toISOString();
+      doc.versions = doc.versions||[];
+      doc.versions.unshift({ time:new Date().toISOString(), label:"AI-generated "+templateType, author:"Claude AI" });
+      persistState();
+      renderBlocks();
+      updateWordCount();
+      closeModal("aiModal");
+      showToast("PRD generated and added to document");
+    } else {
+      showToast("Could not parse AI response — try again");
+    }
+  })
+  .catch(function(err){
+    document.getElementById("aiLoading").classList.remove("visible");
+    document.getElementById("aiGenBtn").disabled=false;
+    showToast("AI generation failed: "+err.message);
+  });
+}
+
+document.addEventListener("click",function(e){ if(e.target.classList.contains("modal-backdrop")) e.target.classList.remove("visible"); });
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){ document.querySelectorAll(".modal-backdrop.visible").forEach(function(m){m.classList.remove("visible");}); hideBlockMenu(); }
+  if((e.ctrlKey||e.metaKey)&&e.key==="s"){ e.preventDefault(); var d=getDoc(); if(d){ d.versions=d.versions||[]; d.versions.unshift({time:new Date().toISOString(),label:"Manual save",author:userProfile.name}); persistState(); showToast("Saved"); } }
+});
+
+function seedDemo(){
+  if(state.documents.length>0) return;
+  var doc={
+    id:"doc_demo_1", title:"GSTR-1 Auto-Filing PRD", template:"prd", status:"review",
+    priority:"high", category:"gst", owner:userProfile.name,
+    created:new Date(Date.now()-86400000*3).toISOString(), updated:new Date(Date.now()-3600000).toISOString(),
+    blocks:JSON.parse(JSON.stringify(TEMPLATES.prd.blocks)).map(function(b){b.id=gid();return b;}),
+    comments:JSON.parse(JSON.stringify(DUMMY_COMMENTS)), attachments:[],
+    versions:[{time:new Date(Date.now()-86400000*3).toISOString(),label:"Created",author:userProfile.name},{time:new Date(Date.now()-86400000).toISOString(),label:"Architecture added",author:"Priya Kapoor"}]
+  };
+  doc.blocks[1].content="This PRD defines automated GSTR-1 filing within Masters India GST platform. Auto-populate, validate, and submit GSTR-1 returns — reducing manual effort by 85% and errors by 95%.";
+  state.documents=[doc]; state.activeDocId=doc.id; persistState();
+}
+
+loadState(); loadUserUI(); seedDemo(); render();
+</script>
+</body>
+</html>
